@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Kì 1 - Vật Lí 12 (2026 - 2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    sub, sup {
+      font-size: 75%;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.4em; }
+    sub { bottom: -0.25em; }
+    .correct-green {
+      color: #065f46 !important;
+      font-weight: 700;
+    }
+    .option-correct {
+      background-color: #d1fae5 !important;
+      border-color: #059669 !important;
+      color: #064e3b !important;
+    }
+    .option-selected-wrong {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+    .option-selected-normal {
+      background-color: #eff6ff !important;
+      border-color: #2563eb !important;
+      color: #1e40af !important;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header & Sticky Toolbar -->
+  <header class="bg-gradient-to-r from-sky-800 via-blue-800 to-indigo-800 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+            <span>⚛️</span> Đề Cương Ôn Tập Cuối Kì 1 - Vật Lí 12
+          </h1>
+          <p class="text-sky-100 text-xs sm:text-sm mt-0.5">
+            Năm học 2026 - 2027 • <em>Cho biết: T(K) = t(°C) + 273 áp dụng đối với các câu hỏi có tính toán số liệu.</em>
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnToggleGreen" onclick="toggleShowAnswers()"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-1.5 bg-white text-emerald-700 hover:bg-emerald-50 border border-emerald-200 active:scale-95">
+            <span>👁️</span>
+            <span id="toggleGreenText">Hiện đáp án đúng (Xanh)</span>
+          </button>
+
+          <button onclick="shuffleAndRestart()"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-1.5 bg-amber-400 text-slate-900 hover:bg-amber-300 active:scale-95">
+            <span>🔀</span> Tráo câu & đáp án
+          </button>
+
+          <button onclick="resetQuiz()"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-1.5 bg-slate-100 text-slate-800 hover:bg-white active:scale-95">
+            <span>↺</span> Làm lại
+          </button>
+
+          <button onclick="submitQuiz()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-md flex items-center gap-1.5 bg-emerald-500 text-white hover:bg-emerald-400 active:scale-95">
+            <span>✅</span> Nộp bài & Chấm điểm
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3 pt-2.5 border-t border-white/20 flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+        <div class="flex items-center justify-between sm:justify-start gap-4 flex-shrink-0">
+          <span>Đã làm: <strong id="progressCount" class="text-amber-300">0/0</strong></span>
+          <span id="scoreBadge" class="hidden bg-emerald-500/30 border border-emerald-300/50 px-2.5 py-0.5 rounded-full font-bold text-white">
+            Điểm: <span id="scoreText">0</span>
+          </span>
+        </div>
+        <div class="w-full bg-white/20 rounded-full h-2 overflow-hidden">
+          <div id="progressBar" class="bg-amber-300 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <nav class="bg-white border-t border-slate-200 text-slate-700">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar" id="partFilters">
+        <!-- Rendered by JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6 w-full flex-grow space-y-6" id="quizContainer">
+    <!-- Quiz rendered by JS -->
+  </main>
+
+  <!-- Floating Scroll-to-top -->
+  <button onclick="window.scrollTo({top:0, behavior:'smooth'})"
+    class="fixed bottom-5 right-5 w-11 h-11 rounded-full bg-blue-700 text-white shadow-lg flex items-center justify-center hover:bg-blue-800 transition-all z-40"
+    title="Lên đầu trang">
+    ↑
+  </button>
+
+  <!-- Result Modal -->
+  <div id="resultModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl mb-3 shadow-inner">
+        🏆
+      </div>
+      <h2 class="text-2xl font-extrabold text-slate-900">Kết Quả Bài Làm</h2>
+      <p class="text-slate-500 text-sm mt-1">
+        Đáp án đúng tô <strong class="text-emerald-700">màu xanh lá</strong>, đáp án sai tô <strong class="text-red-700">màu đỏ</strong>.
+      </p>
+
+      <div class="mt-5 grid grid-cols-3 gap-2.5 text-center">
+        <div class="bg-blue-50 rounded-2xl p-3">
+          <div class="text-xs text-blue-600 font-semibold">Phần I</div>
+          <div id="modalPart1" class="text-lg font-extrabold text-blue-900 mt-0.5">0/0</div>
+        </div>
+        <div class="bg-purple-50 rounded-2xl p-3">
+          <div class="text-xs text-purple-600 font-semibold">Phần II (ý)</div>
+          <div id="modalPart2" class="text-lg font-extrabold text-purple-900 mt-0.5">0/0</div>
+        </div>
+        <div class="bg-emerald-50 rounded-2xl p-3">
+          <div class="text-xs text-emerald-600 font-semibold">Phần III</div>
+          <div id="modalPart3" class="text-lg font-extrabold text-emerald-900 mt-0.5">0/0</div>
+        </div>
+      </div>
+
+      <div class="mt-4 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4">
+        <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Tổng điểm quy đổi (thang 10)</div>
+        <div id="modalTotalScore" class="text-4xl font-black text-emerald-600 mt-1">0.00</div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <button onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors">
+          Xem lại đáp án xanh
+        </button>
+        <button onclick="closeModal(); shuffleAndRestart();" class="flex-1 py-3 rounded-xl bg-amber-400 text-slate-900 font-semibold hover:bg-amber-300 transition-colors">
+          🔀 Tráo & Làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-slate-900 text-slate-400 text-center py-5 text-xs mt-10">
+    <p>Đề cương ôn tập cuối kì 1 - Vật Lí 12 (2026 - 2027) • Tối ưu cho điện thoại & máy tính</p>
+  </footer>
+
+  <script>
+    // =====================================================
+    // HÌNH MINH HOẠ SVG & BẢNG SỐ LIỆU CHUẨN XÁC
+    // =====================================================
+    const MEDIA = {
+      // Phần I - Câu 4: Đồ thị nhiệt độ theo thời gian (A -> B -> C -> D)
+      p1_q4: `
+        <div class="my-3 flex justify-center">
+          <svg viewBox="0 0 340 190" class="w-full max-w-sm bg-slate-50 border border-slate-200 rounded-xl p-2">
+            <defs>
+              <marker id="arr1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+            <!-- Axes -->
+            <line x1="50" y1="155" x2="315" y2="155" stroke="#334155" stroke-width="2" marker-end="url(#arr1)"/>
+            <line x1="50" y1="155" x2="50" y2="22" stroke="#334155" stroke-width="2" marker-end="url(#arr1)"/>
+            <text x="58" y="20" font-size="11" font-weight="700" fill="#1e293b">Nhiệt độ (°C)</text>
+            <text x="235" y="176" font-size="11" font-weight="700" fill="#1e293b">Thời gian (phút)</text>
+            <text x="36" y="166" font-size="11" fill="#334155">O</text>
+            <!-- Dashed t_nc -->
+            <line x1="50" y1="90" x2="110" y2="90" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="22" y="94" font-size="11" font-style="italic" font-weight="600" fill="#1e293b">t<tspan dy="3" font-size="8">nc</tspan></text>
+            <!-- Graph A-B-C-D -->
+            <polyline points="50,130 110,90 210,90 280,38" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="50" cy="130" r="3.5" fill="#1d4ed8"/>
+            <circle cx="110" cy="90" r="3.5" fill="#1d4ed8"/>
+            <circle cx="210" cy="90" r="3.5" fill="#1d4ed8"/>
+            <circle cx="280" cy="38" r="3.5" fill="#1d4ed8"/>
+            <text x="36" y="132" font-size="12" font-weight="700" fill="#0f172a">A</text>
+            <text x="103" y="80" font-size="12" font-weight="700" fill="#0f172a">B</text>
+            <text x="210" y="108" font-size="12" font-weight="700" fill="#0f172a">C</text>
+            <text x="285" y="42" font-size="12" font-weight="700" fill="#0f172a">D</text>
+          </svg>
+        </div>`,
+
+      // Phần I - Câu 46: Đồ thị (V-p) từ 1(3.0, 1.0) sang 2(1.5, 3.0)
+      p1_q46: `
+        <div class="my-3 flex justify-center">
+          <svg viewBox="0 0 320 205" class="w-full max-w-xs bg-slate-50 border border-slate-200 rounded-xl p-2">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+            </defs>
+            <line x1="50" y1="165" x2="285" y2="165" stroke="#334155" stroke-width="2" marker-end="url(#arr2)"/>
+            <line x1="50" y1="165" x2="50" y2="22" stroke="#334155" stroke-width="2" marker-end="url(#arr2)"/>
+            <text x="58" y="20" font-size="11" font-weight="700" fill="#1e293b">p (10<tspan dy="-4" font-size="8">5</tspan><tspan dy="4"> Pa)</tspan></text>
+            <text x="250" y="185" font-size="11" font-weight="700" fill="#1e293b">V (lít)</text>
+            <text x="36" y="177" font-size="11" fill="#334155">O</text>
+            <!-- Dashed guides -->
+            <line x1="50" y1="55" x2="135" y2="55" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="135" y1="55" x2="135" y2="165" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="50" y1="128" x2="220" y2="128" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="220" y1="128" x2="220" y2="165" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="22" y="59" font-size="11" font-weight="600" fill="#1e293b">3,0</text>
+            <text x="22" y="132" font-size="11" font-weight="600" fill="#1e293b">1,0</text>
+            <text x="125" y="182" font-size="11" font-weight="600" fill="#1e293b">1,5</text>
+            <text x="210" y="182" font-size="11" font-weight="600" fill="#1e293b">3,0</text>
+            <!-- Segment 1 -> 2 -->
+            <line x1="220" y1="128" x2="140" y2="59" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+            <circle cx="220" cy="128" r="4" fill="#1d4ed8"/>
+            <circle cx="135" cy="55" r="4" fill="#1d4ed8"/>
+            <text x="228" y="124" font-size="12" font-weight="800" fill="#0f172a">1</text>
+            <text x="122" y="47" font-size="12" font-weight="800" fill="#0f172a">2</text>
+          </svg>
+        </div>`,
+
+      // Phần II - Câu 2: Bình kín chứa khí
+      p2_q2: `
+        <div class="my-3 flex justify-center">
+          <svg viewBox="0 0 260 155" class="w-full max-w-xs bg-slate-50 border border-slate-200 rounded-xl p-2">
+            <text x="80" y="18" font-size="11" font-weight="700" fill="#1e293b">Bình kín chứa khí</text>
+            <rect x="35" y="28" width="190" height="110" rx="6" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5"/>
+            <defs>
+              <marker id="vArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+            <g stroke="#334155" stroke-width="1.5" marker-end="url(#vArr)">
+              <line x1="70" y1="60" x2="90" y2="48"/>
+              <line x1="120" y1="55" x2="115" y2="75"/>
+              <line x1="175" y1="62" x2="195" y2="72"/>
+              <line x1="68" y1="108" x2="88" y2="118"/>
+              <line x1="135" y1="115" x2="152" y2="98"/>
+              <line x1="190" y1="115" x2="174" y2="100"/>
+              <line x1="100" y1="90" x2="82" y2="85"/>
+              <line x1="158" y1="82" x2="165" y2="62"/>
+            </g>
+            <g fill="#0f172a">
+              <circle cx="70" cy="60" r="4"/>
+              <circle cx="120" cy="55" r="4"/>
+              <circle cx="175" cy="62" r="4"/>
+              <circle cx="68" cy="108" r="4"/>
+              <circle cx="135" cy="115" r="4"/>
+              <circle cx="190" cy="115" r="4"/>
+              <circle cx="100" cy="90" r="4"/>
+              <circle cx="158" cy="82" r="4"/>
+            </g>
+          </svg>
+        </div>`,
+
+      // Phần II - Câu 3: Bảng số liệu 4 lần đo
+      p2_q3: `
+        <div class="my-3 overflow-x-auto">
+          <table class="w-full max-w-lg mx-auto text-center border-collapse border border-slate-300 text-sm bg-white rounded-lg overflow-hidden">
+            <thead class="bg-slate-100 font-bold text-slate-800">
+              <tr>
+                <th class="border border-slate-300 px-3 py-2">Lần đo</th>
+                <th class="border border-slate-300 px-3 py-2">1</th>
+                <th class="border border-slate-300 px-3 py-2">2</th>
+                <th class="border border-slate-300 px-3 py-2">3</th>
+                <th class="border border-slate-300 px-3 py-2">4</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border border-slate-300 px-3 py-1.5 font-semibold bg-slate-50">V (cm³)</td>
+                <td class="border border-slate-300 px-3 py-1.5">6,0</td>
+                <td class="border border-slate-300 px-3 py-1.5">5,0</td>
+                <td class="border border-slate-300 px-3 py-1.5">4,0</td>
+                <td class="border border-slate-300 px-3 py-1.5">3,0</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-300 px-3 py-1.5 font-semibold bg-slate-50">p (10⁵ Pa)</td>
+                <td class="border border-slate-300 px-3 py-1.5">1,0</td>
+                <td class="border border-slate-300 px-3 py-1.5">1,2</td>
+                <td class="border border-slate-300 px-3 py-1.5">1,5</td>
+                <td class="border border-slate-300 px-3 py-1.5">2,0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`,
+
+      // Phần II - Câu 4: Xilanh-pít-tông-áp kế & đồ thị hypebol A, B, C, D
+      p2_q4: `
+        <div class="my-3 grid grid-cols-1 md:grid-cols-2 gap-3 items-center max-w-2xl mx-auto">
+          <svg viewBox="0 0 250 155" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2">
+            <!-- Pressure gauge -->
+            <circle cx="48" cy="40" r="18" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <line x1="48" y1="40" x2="58" y2="28" stroke="#dc2626" stroke-width="2"/>
+            <text x="72" y="38" font-size="10" font-weight="600" fill="#1e293b">Áp kế</text>
+            <polyline points="48,58 48,92 65,92" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <!-- Cylinder -->
+            <path d="M 65 65 L 200 65 M 65 120 L 200 120 M 65 65 L 65 120" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <!-- Gas area -->
+            <rect x="66.5" y="66.5" width="60" height="52" fill="#bfdbfe"/>
+            <text x="86" y="138" font-size="10" font-weight="600" fill="#1e293b">Khí</text>
+            <!-- Piston -->
+            <rect x="126.5" y="66.5" width="12" height="52" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="138.5" y="88" width="65" height="9" fill="#94a3b8" stroke="#1e293b" stroke-width="1.2"/>
+            <rect x="203.5" y="74" width="7" height="37" fill="#334155"/>
+            <text x="115" y="57" font-size="10" font-weight="600" fill="#1e293b">Pít-tông</text>
+            <text x="160" y="138" font-size="10" font-weight="600" fill="#1e293b">Xilanh</text>
+          </svg>
+          <svg viewBox="0 0 280 185" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2">
+            <defs>
+              <marker id="arr4" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+            <line x1="45" y1="150" x2="260" y2="150" stroke="#334155" stroke-width="2" marker-end="url(#arr4)"/>
+            <line x1="45" y1="150" x2="45" y2="18" stroke="#334155" stroke-width="2" marker-end="url(#arr4)"/>
+            <text x="52" y="18" font-size="10" font-weight="700" fill="#1e293b">p (10<tspan dy="-3" font-size="7">5</tspan><tspan dy="3"> Pa)</tspan></text>
+            <text x="220" y="168" font-size="10" font-weight="700" fill="#1e293b">V (cm³)</text>
+            <text x="33" y="161" font-size="10" fill="#334155">O</text>
+            <!-- Hyperbola curve through D(1.5,2.0), C(2.0,1.5), B(2.5,1.2), A(3.0,1.0) -->
+            <path d="M 102 35 Q 130 92 242 128" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <!-- Dashed lines -->
+            <g stroke="#64748b" stroke-width="1" stroke-dasharray="3 2">
+              <line x1="45" y1="55" x2="115" y2="55"/><line x1="115" y1="55" x2="115" y2="150"/>
+              <line x1="45" y1="84" x2="150" y2="84"/><line x1="150" y1="84" x2="150" y2="150"/>
+              <line x1="45" y1="104" x2="185" y2="104"/><line x1="185" y1="104" x2="185" y2="150"/>
+              <line x1="45" y1="120" x2="220" y2="120"/><line x1="220" y1="120" x2="220" y2="150"/>
+            </g>
+            <text x="22" y="59" font-size="9.5">2,0</text>
+            <text x="22" y="88" font-size="9.5">1,5</text>
+            <text x="22" y="108" font-size="9.5">1,2</text>
+            <text x="22" y="124" font-size="9.5">1,0</text>
+            <text x="107" y="164" font-size="9.5">1,5</text>
+            <text x="142" y="164" font-size="9.5">2,0</text>
+            <text x="177" y="164" font-size="9.5">2,5</text>
+            <text x="212" y="164" font-size="9.5">3,0</text>
+            <g fill="#0f172a" font-size="10" font-weight="800">
+              <circle cx="115" cy="55" r="3.2" fill="#1d4ed8"/><text x="119" y="52">D</text>
+              <circle cx="150" cy="84" r="3.2" fill="#1d4ed8"/><text x="155" y="81">C</text>
+              <circle cx="185" cy="104" r="3.2" fill="#1d4ed8"/><text x="190" y="101">B</text>
+              <circle cx="220" cy="120" r="3.2" fill="#1d4ed8"/><text x="225" y="117">A</text>
+            </g>
+          </svg>
+        </div>`,
+
+      // Phần II - Câu 8: Thí nghiệm Oersted
+      p2_q8: `
+        <div class="my-3 flex justify-center">
+          <svg viewBox="0 0 280 140" class="w-full max-w-xs bg-slate-50 border border-slate-200 rounded-xl p-2">
+            <!-- Wire with current I -->
+            <line x1="35" y1="35" x2="245" y2="62" stroke="#1e293b" stroke-width="3"/>
+            <polygon points="150,50 135,44 137,54" fill="#1e293b"/>
+            <text x="142" y="38" font-size="13" font-weight="800" fill="#1d4ed8">I</text>
+            <!-- Compass stand -->
+            <line x1="140" y1="78" x2="140" y2="122" stroke="#64748b" stroke-width="3"/>
+            <ellipse cx="140" cy="122" rx="22" ry="6" fill="#94a3b8"/>
+            <!-- Compass needle (tilted N-S) -->
+            <polygon points="100,82 140,74 140,83" fill="#dc2626"/>
+            <polygon points="180,76 140,74 140,83" fill="#1e293b"/>
+            <circle cx="140" cy="78" r="3.5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+            <text x="86" y="88" font-size="11" font-weight="800" fill="#dc2626">N</text>
+            <text x="184" y="80" font-size="11" font-weight="800" fill="#0f172a">S</text>
+            <text x="58" y="65" font-size="10" fill="#64748b">Bắc</text>
+            <text x="195" y="102" font-size="10" fill="#64748b">Nam</text>
+          </svg>
+        </div>`,
+
+      // Phần III - Câu 2: Xilanh nằm ngang đẩy pít-tông s = 22 cm
+      p3_q2: `
+        <div class="my-3 flex justify-center">
+          <svg viewBox="0 0 320 145" class="w-full max-w-sm bg-slate-50 border border-slate-200 rounded-xl p-2">
+            <defs>
+              <marker id="arrDark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+              </marker>
+            </defs>
+            <!-- Distance s = 22 cm -->
+            <line x1="120" y1="22" x2="185" y2="22" stroke="#1e293b" stroke-width="1.5" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+            <text x="130" y="15" font-size="11" font-weight="700" fill="#0f172a">s = 22 cm</text>
+            <!-- Cylinder -->
+            <path d="M 40 40 L 235 40 M 40 105 L 235 105 M 40 40 L 40 105" fill="none" stroke="#1e293b" stroke-width="3"/>
+            <rect x="42" y="42" width="78" height="61" fill="#dbeafe"/>
+            <text x="68" y="76" font-size="12" font-weight="700" fill="#1e3a8a">Khí</text>
+            <!-- Piston -->
+            <rect x="120" y="42" width="12" height="61" fill="#475569"/>
+            <rect x="132" y="69" width="110" height="7" fill="#64748b"/>
+            <!-- Dashed new position -->
+            <line x1="185" y1="30" x2="185" y2="105" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- Friction force arrow -->
+            <line x1="205" y1="122" x2="140" y2="122" stroke="#dc2626" stroke-width="2" marker-end="url(#arrDark)"/>
+            <text x="145" y="138" font-size="11" font-weight="700" fill="#b91c1c">Lực ma sát</text>
+          </svg>
+        </div>`,
+
+      // Phần III - Câu 4: Bảng số liệu p(kPa), V(cm³)
+      p3_q4: `
+        <div class="my-3 overflow-x-auto">
+          <table class="w-full max-w-md mx-auto text-center border-collapse border border-slate-300 text-sm bg-white rounded-lg overflow-hidden">
+            <thead class="bg-slate-100 font-bold text-slate-800">
+              <tr>
+                <th class="border border-slate-300 px-3 py-2">Lần đo</th>
+                <th class="border border-slate-300 px-3 py-2">Thể tích V (cm³)</th>
+                <th class="border border-slate-300 px-3 py-2">Áp suất p (kPa)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="border border-slate-300 py-1.5 font-semibold">1</td><td class="border border-slate-300 py-1.5">45</td><td class="border border-slate-300 py-1.5">100</td></tr>
+              <tr><td class="border border-slate-300 py-1.5 font-semibold">2</td><td class="border border-slate-300 py-1.5">36</td><td class="border border-slate-300 py-1.5">125</td></tr>
+              <tr><td class="border border-slate-300 py-1.5 font-semibold">3</td><td class="border border-slate-300 py-1.5">30</td><td class="border border-slate-300 py-1.5">150</td></tr>
+              <tr><td class="border border-slate-300 py-1.5 font-semibold">4</td><td class="border border-slate-300 py-1.5">25</td><td class="border border-slate-300 py-1.5">180</td></tr>
+            </tbody>
+          </table>
+        </div>`
+    };
+
+    // =====================================================
+    // DỮ LIỆU ĐỀ CƯƠNG VẬT LÍ 12 (ĐẦY ĐỦ 64 CÂU)
+    // =====================================================
+    const PARTS = [
+      { id: 'all', name: 'Tất cả (64 câu)' },
+      { id: 'mcq', name: 'Phần I: Trắc nghiệm (50 câu)' },
+      { id: 'tf', name: 'Phần II: Đúng/Sai (8 câu)' },
+      { id: 'short', name: 'Phần III: Trả lời ngắn (6 câu)' }
+    ];
+
+    const RAW_DATA = [
+      // ==================== PHẦN I: 50 CÂU ====================
+      { id: 'p1_1', type: 'mcq', q: 'Các phân tử ở thể rắn có đặc điểm nào sau đây?', options: ['Sắp xếp có trật tự, dao động quanh vị trí cân bằng cố định.', 'Sắp xếp rất xa nhau, chuyển động hỗn loạn không ngừng.', 'Sắp xếp không trật tự, dao động quanh vị trí cân bằng không cố định.', 'Sắp xếp có trật tự và hoàn toàn đứng yên tại các vị trí cân bằng.'], answer: 0 },
+      { id: 'p1_2', type: 'mcq', q: 'Ở thể lỏng, các phân tử chất lỏng', options: ['dao động quanh vị trí cân bằng cố định theo trật tự xác định.', 'dao động quanh vị trí cân bằng không cố định.', 'chuyển động hỗn loạn tự do trong toàn bộ thể tích của bình chứa.', 'đứng yên tại các nút mạng tinh thể.'], answer: 1 },
+      { id: 'p1_3', type: 'mcq', q: 'Chất ở thể khí có đặc điểm nào sau đây?', options: ['Có thể tích riêng, không có hình dạng riêng, rất khó nén.', 'Có hình dạng riêng, không có thể tích riêng, rất dễ nén.', 'Có thể tích và hình dạng riêng, hầu như không nén được.', 'Không có thể tích và hình dạng riêng, dễ dàng nén được.'], answer: 3 },
+      { id: 'p1_4', type: 'mcq', media: MEDIA.p1_q4, q: 'Hình bên là đồ thị biểu diễn sự thay đổi nhiệt độ theo thời gian của một chất rắn kết tinh được đun nóng đều. Ở đoạn BC, nhiệt độ của chất không đổi dù vẫn được cung cấp nhiệt lượng, vì nhiệt lượng này', options: ['dùng để phá vỡ cấu trúc tinh thể, không làm tăng động năng phân tử.', 'truyền hết ra môi trường xung quanh nên chất rắn không nóng lên.', 'dùng để làm tăng động năng chuyển động nhiệt của các phân tử.', 'làm giảm khoảng cách giữa các phân tử nên liên kết bền hơn.'], answer: 0 },
+      { id: 'p1_5', type: 'mcq', q: 'Chọn câu đúng: Khi nói về sự sôi và sự bay hơi thì', options: ['sự sôi chỉ xảy ra ở mặt thoáng của chất lỏng, ở mọi nhiệt độ.', 'sự sôi xảy ra đồng thời ở bên trong và trên mặt thoáng của chất lỏng, ở một nhiệt độ xác định.', 'sự bay hơi xảy ra đồng thời ở bên trong và trên mặt thoáng của chất lỏng.', 'sự bay hơi chỉ xảy ra khi chất lỏng đạt tới nhiệt độ sôi.'], answer: 1 },
+      { id: 'p1_6', type: 'mcq', q: 'Nội năng của một vật là', options: ['tổng động năng và thế năng của vật chuyển động trong trọng trường.', 'tổng động năng của các phân tử cấu tạo nên vật.', 'nhiệt lượng mà vật nhận được từ các vật xung quanh.', 'tổng động năng và thế năng của các phân tử cấu tạo nên vật.'], answer: 3 },
+      { id: 'p1_7', type: 'mcq', q: 'Nội năng của một vật phụ thuộc vào', options: ['nhiệt độ và thể tích của vật.', 'khối lượng riêng và vận tốc của vật.', 'vận tốc chuyển động của vật so với mặt đất.', 'độ cao của vật so với mặt đất.'], answer: 0 },
+      { id: 'p1_8', type: 'mcq', q: 'Một lượng khí trong xilanh bị nén, nhận công 220 J và truyền ra môi trường xung quanh nhiệt lượng 70 J. Độ biến thiên nội năng của lượng khí này là', options: ['0,29 kJ.', '0,15 kJ.', '−0,15 kJ.', '−0,29 kJ.'], answer: 1 },
+      { id: 'p1_9', type: 'mcq', q: 'Một lượng khí nhận nhiệt lượng 750 J và nội năng của khí tăng thêm 480 J. Theo định luật I nhiệt động lực học, công A mà khí nhận được là', options: ['1,23 kJ.', '0,27 kJ.', '−0,27 kJ.', '−1,23 kJ.'], answer: 2 },
+      { id: 'p1_10', type: 'mcq', q: 'Một lượng khí nhận nhiệt lượng 500 J đồng thời thực hiện công 120 J đẩy pít-tông. Độ biến thiên nội năng của lượng khí này là', options: ['620 J.', '380 J.', '−380 J.', '−620 J.'], answer: 1 },
+      { id: 'p1_11', type: 'mcq', q: 'Khi hai vật có nhiệt độ khác nhau tiếp xúc với nhau thì năng lượng nhiệt truyền', options: ['từ vật có nhiệt độ thấp hơn sang vật có nhiệt độ cao hơn.', 'từ vật có khối lượng lớn hơn sang vật có khối lượng nhỏ hơn.', 'từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn.', 'từ vật có thể tích lớn hơn sang vật có thể tích nhỏ hơn.'], answer: 2 },
+      { id: 'p1_12', type: 'mcq', q: 'Hai vật có cùng nhiệt độ được đặt tiếp xúc với nhau thì', options: ['năng lượng nhiệt truyền từ vật có khối lượng lớn sang vật có khối lượng nhỏ.', 'năng lượng nhiệt truyền từ vật có thể tích lớn sang vật có thể tích nhỏ.', 'nhiệt độ của hai vật tiếp tục thay đổi vì vẫn có sự truyền năng lượng nhiệt giữa chúng.', 'không có sự truyền năng lượng nhiệt giữa hai vật.'], answer: 3 },
+      { id: 'p1_13', type: 'mcq', q: 'Trong thang Celsius, mỗi độ chia (1 °C) bằng một phần bao nhiêu khoảng cách giữa nhiệt độ đóng băng và nhiệt độ sôi của nước tinh khiết (ở áp suất tiêu chuẩn)?', options: ['1/100', '1/10', '1/273,16', '1/373'], answer: 0 },
+      { id: 'p1_14', type: 'mcq', q: 'Phát biểu nào sau đây về nhiệt độ không tuyệt đối (0 K) là đúng?', options: ['Là nhiệt độ thấp nhất, tại đó động năng chuyển động nhiệt của các phân tử bằng không.', 'Là nhiệt độ mà tại đó nước tinh khiết tồn tại đồng thời ở thể rắn, lỏng và hơi.', 'Là nhiệt độ mà tại đó thế năng và động năng của các phân tử đều bằng không.', 'Là nhiệt độ cao nhất mà các chất có thể đạt tới khi được đun nóng liên tục.'], answer: 0 },
+      { id: 'p1_15', type: 'mcq', q: 'Nhiệt độ của một khối khí là 350 K. Nhiệt độ này theo thang Celsius là', options: ['−77 °C.', '−23 °C.', '77 °C.', '623 °C.'], answer: 2 },
+      { id: 'p1_16', type: 'mcq', q: 'Nhiệt dung riêng của một chất có giá trị bằng nhiệt lượng cần truyền cho', options: ['1 kg chất đó để chất đó hóa hơi hoàn toàn ở nhiệt độ sôi.', '1 kg chất đó để chất đó nóng chảy hoàn toàn ở nhiệt độ nóng chảy.', '1 kg chất đó để nhiệt độ của chất đó tăng lên gấp đôi.', '1 kg chất đó để nhiệt độ của chất đó tăng thêm 1 °C.'], answer: 3 },
+      { id: 'p1_17', type: 'mcq', q: 'Nhiệt dung riêng c của một chất được xác định bằng biểu thức nào sau đây? Biết Q là nhiệt lượng cần truyền cho khối lượng m của chất đó để nhiệt độ tăng thêm ΔT.', options: ['c = Q·m·ΔT', 'c = Q / (m·ΔT)', 'c = (m·ΔT) / Q', 'c = Q / m'], answer: 1 },
+      { id: 'p1_18', type: 'mcq', q: 'Đơn vị của nhiệt dung riêng trong hệ SI là', options: ['J/kg.', 'J/K.', 'J/(kg.K).', 'J.'], answer: 2 },
+      { id: 'p1_19', type: 'mcq', q: 'Nhiệt dung riêng của đồng là 380 J/(kg.K). Điều này có nghĩa là', options: ['cần truyền nhiệt lượng 380 J để 1 kg đồng nóng chảy hoàn toàn.', 'cần truyền nhiệt lượng 380 J để 1 g đồng nóng lên thêm 1 K.', 'cần truyền nhiệt lượng 1 J để 380 kg đồng nóng lên thêm 1 K.', 'cần truyền nhiệt lượng 380 J để 1 kg đồng nóng lên thêm 1 K.'], answer: 3 },
+      { id: 'p1_20', type: 'mcq', q: 'Nhiệt nóng chảy riêng λ của một chất được xác định bằng biểu thức nào sau đây? Biết Q là nhiệt lượng cần cung cấp để m kilôgam chất đó nóng chảy hoàn toàn ở nhiệt độ nóng chảy.', options: ['λ = Q·m', 'λ = Q / m', 'λ = m / Q', 'λ = Q / m²'], answer: 1 },
+      { id: 'p1_21', type: 'mcq', q: 'Nhiệt lượng Q cần cung cấp cho m kilôgam chất rắn để nóng chảy hoàn toàn ở nhiệt độ nóng chảy được tính bằng công thức nào sau đây? Biết λ là nhiệt nóng chảy riêng của chất rắn.', options: ['Q = λ·m', 'Q = λ / m', 'Q = m / λ', 'Q = λ·m²'], answer: 0 },
+      { id: 'p1_22', type: 'mcq', q: 'Đơn vị của nhiệt nóng chảy riêng trong hệ SI là', options: ['J/(kg.K).', 'J/K.', 'J/kg.', 'J.'], answer: 2 },
+      { id: 'p1_23', type: 'mcq', q: 'Nhiệt nóng chảy riêng của chì là 0,25.10<sup>5</sup> J/kg. Điều này có nghĩa là', options: ['cần cung cấp 0,25.10<sup>5</sup> J để 1 kg chì nóng lên thêm 1 K.', 'cần cung cấp 0,25.10<sup>5</sup> J để 1 kg chì hóa hơi hoàn toàn ở nhiệt độ sôi.', 'cần cung cấp 0,25.10<sup>5</sup> J để 1 kg chì nóng chảy hoàn toàn ở nhiệt độ nóng chảy.', 'cần cung cấp 1 J để 0,25.10<sup>5</sup> kg chì nóng chảy hoàn toàn.'], answer: 2 },
+      { id: 'p1_24', type: 'mcq', q: 'Trong công thức Q = Lm tính nhiệt lượng cần cung cấp để chất lỏng khối lượng m hóa hơi hoàn toàn ở nhiệt độ sôi, đại lượng L là', options: ['nhiệt dung riêng của chất lỏng.', 'nhiệt nóng chảy riêng của chất lỏng.', 'khối lượng riêng của chất lỏng.', 'nhiệt hóa hơi riêng của chất lỏng.'], answer: 3 },
+      { id: 'p1_25', type: 'mcq', q: 'Đơn vị của nhiệt hóa hơi riêng trong hệ SI là', options: ['J/(kg.K).', 'J/K.', 'J.', 'J/kg.'], answer: 3 },
+      { id: 'p1_26', type: 'mcq', q: 'Nhiệt hóa hơi riêng của rượu ở nhiệt độ sôi 78 °C là 8,57.10<sup>5</sup> J/kg. Điều này có nghĩa là', options: ['cần cung cấp 8,57.10<sup>5</sup> J để 1 kg rượu nóng chảy hoàn toàn ở 78 °C.', 'cần cung cấp 8,57.10<sup>5</sup> J để 1 kg rượu hóa hơi hoàn toàn ở 78 °C.', 'cần cung cấp 8,57.10<sup>5</sup> J để 1 kg rượu nóng lên thêm 1 K.', 'cần cung cấp 1 J để 8,57.10<sup>5</sup> kg rượu hóa hơi hoàn toàn ở 78 °C.'], answer: 1 },
+      { id: 'p1_27', type: 'mcq', q: 'Nhiệt hóa hơi riêng của nước dưới áp suất tiêu chuẩn ở 100 °C là 2,26.10<sup>6</sup> J/kg. Giá trị này cho biết', options: ['nhiệt lượng cần cung cấp để 1 kg nước hóa hơi hoàn toàn ở 100 °C là 2,26.10<sup>6</sup> J.', 'nhiệt lượng cần cung cấp để 1 kg nước nóng lên thêm 1 °C là 2,26.10<sup>6</sup> J.', 'nhiệt lượng cần cung cấp để 1 kg nước đá tan hoàn toàn ở 0 °C là 2,26.10<sup>6</sup> J.', 'nhiệt lượng cần cung cấp để 1 g nước hóa hơi hoàn toàn ở 100 °C là 2,26.10<sup>6</sup> J.'], answer: 0 },
+      { id: 'p1_28', type: 'mcq', q: 'Quan sát các hạt khói lơ lửng trong không khí qua kính hiển vi, ta thấy chúng chuyển động hỗn loạn không ngừng (chuyển động Brown). Chuyển động này xảy ra là do các phân tử không khí', options: ['đứng yên tại các vị trí cân bằng, chỉ có các hạt khói chuyển động.', 'chuyển động theo từng lớp song song nhau và không va chạm nhau.', 'chuyển động thẳng đều theo một phương xác định, không đổi hướng.', 'chuyển động hỗn loạn và va chạm vào hạt khói từ nhiều phía.'], answer: 3 },
+      { id: 'p1_29', type: 'mcq', q: 'Khi tăng nhiệt độ của không khí trong ống thủy tinh chứa khói, ta thấy các hạt khói chuyển động hỗn loạn nhanh hơn. Điều này cho thấy', options: ['nhiệt độ khí càng cao thì khoảng cách giữa các phân tử khí càng nhỏ.', 'nhiệt độ khí càng cao thì tốc độ chuyển động hỗn loạn của các phân tử khí càng lớn.', 'nhiệt độ khí càng cao thì các phân tử khí càng chuyển động chậm lại.', 'nhiệt độ khí không ảnh hưởng đến chuyển động của các phân tử khí.'], answer: 1 },
+      { id: 'p1_30', type: 'mcq', q: 'Theo mô hình động học phân tử chất khí, phát biểu nào sau đây là đúng?', options: ['Lực liên kết giữa các phân tử khí rất mạnh nên chất khí có hình dạng riêng.', 'Khoảng cách giữa các phân tử khí rất nhỏ so với kích thước của chúng.', 'Các phân tử khí chuyển động hỗn loạn không ngừng, nhiệt độ khí càng cao thì chuyển động càng nhanh.', 'Các phân tử khí chỉ va chạm với nhau mà không va chạm vào thành bình.'], answer: 2 },
+      { id: 'p1_31', type: 'mcq', q: 'Theo mô hình động học phân tử chất khí, áp suất của khí tác dụng lên thành bình là do', options: ['các phân tử khí va chạm vào thành bình và tác dụng lực lên thành bình.', 'trọng lượng của chất khí trong bình tác dụng lên đáy bình.', 'các phân tử khí liên kết chặt chẽ với thành bình.', 'thể tích của các phân tử khí chiếm chỗ trong bình.'], answer: 0 },
+      { id: 'p1_32', type: 'mcq', q: 'Trong thí nghiệm khảo sát định luật Boyle, các đại lượng cần giữ không đổi là', options: ['áp suất và nhiệt độ của lượng khí.', 'thể tích và khối lượng của lượng khí.', 'áp suất và thể tích của lượng khí.', 'nhiệt độ và khối lượng của lượng khí.'], answer: 3 },
+      { id: 'p1_33', type: 'mcq', q: 'Kết quả thí nghiệm khảo sát định luật Boyle cho thấy: khi giữ không đổi nhiệt độ của một lượng khí xác định thì áp suất của khí', options: ['tỉ lệ nghịch với thể tích của khí.', 'tỉ lệ thuận với thể tích của khí.', 'tỉ lệ thuận với nhiệt độ của khí.', 'không phụ thuộc vào thể tích của khí.'], answer: 0 },
+      { id: 'p1_34', type: 'mcq', q: 'Một lượng khí xác định biến đổi từ trạng thái 1 (p<sub>1</sub>, V<sub>1</sub>) sang trạng thái 2 (p<sub>2</sub>, V<sub>2</sub>) ở nhiệt độ không đổi. Hệ thức nào sau đây đúng?', options: ['p<sub>1</sub>/V<sub>1</sub> = p<sub>2</sub>/V<sub>2</sub>', 'p<sub>1</sub> + V<sub>1</sub> = p<sub>2</sub> + V<sub>2</sub>', 'p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>', 'p<sub>1</sub>V<sub>1</sub><sup>2</sup> = p<sub>2</sub>V<sub>2</sub><sup>2</sup>'], answer: 2 },
+      { id: 'p1_35', type: 'mcq', q: 'Đồ thị biểu diễn sự phụ thuộc của áp suất p vào nghịch đảo của thể tích (1/V) của một lượng khí xác định ở nhiệt độ không đổi là', options: ['một nhánh của đường hypebol.', 'đường thẳng đi qua gốc tọa độ.', 'đường thẳng song song với trục hoành.', 'đường thẳng song song với trục tung.'], answer: 1 },
+      { id: 'p1_36', type: 'mcq', q: 'Quá trình đẳng áp là quá trình biến đổi trạng thái của một lượng khí xác định khi', options: ['nhiệt độ không đổi.', 'thể tích không đổi.', 'khối lượng riêng không đổi.', 'áp suất không đổi.'], answer: 3 },
+      { id: 'p1_37', type: 'mcq', q: 'Phát biểu nào sau đây là đúng khi nói về định luật Charles?', options: ['Khi giữ nguyên nhiệt độ, thể tích của một lượng khí xác định tỉ lệ thuận với áp suất.', 'Khi giữ nguyên thể tích, áp suất của một lượng khí xác định tỉ lệ nghịch với nhiệt độ tuyệt đối.', 'Khi giữ nguyên áp suất, thể tích của một lượng khí xác định tỉ lệ thuận với nhiệt độ tuyệt đối.', 'Khi giữ nguyên áp suất, thể tích của một lượng khí xác định tỉ lệ nghịch với nhiệt độ tuyệt đối.'], answer: 2 },
+      { id: 'p1_38', type: 'mcq', q: 'Với một lượng khí xác định, ở áp suất không đổi, hệ thức nào sau đây đúng? (T là nhiệt độ tuyệt đối)', options: ['V·T = hằng số.', 'V + T = hằng số.', 'V / T<sup>2</sup> = hằng số.', 'V / T = hằng số.'], answer: 3 },
+      { id: 'p1_39', type: 'mcq', q: 'Đồ thị biểu diễn sự phụ thuộc của thể tích V vào nhiệt độ tuyệt đối T của một lượng khí xác định ở áp suất không đổi là', options: ['một nhánh của đường hypebol.', 'đường thẳng có đường kéo dài đi qua gốc tọa độ.', 'đường thẳng song song với trục T.', 'đường thẳng song song với trục V.'], answer: 1 },
+      { id: 'p1_40', type: 'mcq', q: 'Một lượng khí xác định được nung nóng ở áp suất không đổi sao cho nhiệt độ tuyệt đối tăng lên 2 lần. Theo định luật Charles, thể tích của khối khí', options: ['tăng lên 2 lần.', 'giảm đi 2 lần.', 'tăng lên 4 lần.', 'không thay đổi.'], answer: 0 },
+      { id: 'p1_41', type: 'mcq', q: 'Phương trình trạng thái của một lượng khí lí tưởng xác định cho quá trình biến đổi từ trạng thái 1 (p<sub>1</sub>, V<sub>1</sub>, T<sub>1</sub>) sang trạng thái 2 (p<sub>2</sub>, V<sub>2</sub>, T<sub>2</sub>) là', options: ['(p<sub>1</sub>T<sub>1</sub>)/V<sub>1</sub> = (p<sub>2</sub>T<sub>2</sub>)/V<sub>2</sub>', '(p<sub>1</sub>V<sub>2</sub>)/T<sub>1</sub> = (p<sub>2</sub>V<sub>1</sub>)/T<sub>2</sub>', 'p<sub>1</sub>V<sub>1</sub>T<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>T<sub>2</sub>', '(p<sub>1</sub>V<sub>1</sub>)/T<sub>1</sub> = (p<sub>2</sub>V<sub>2</sub>)/T<sub>2</sub>'], answer: 3 },
+      { id: 'p1_42', type: 'mcq', q: 'Phương trình trạng thái của n mol khí lí tưởng được biểu diễn bằng hệ thức nào sau đây? Trong đó p là áp suất, V là thể tích, T là nhiệt độ tuyệt đối của khí, n là số mol khí và R là hằng số khí lí tưởng.', options: ['pV = nR/T', 'p/V = nRT', 'pV = nRT', 'pT = nRV'], answer: 2 },
+      { id: 'p1_43', type: 'mcq', q: 'Hằng số khí lí tưởng R trong phương trình trạng thái pV = nRT có giá trị gần đúng bằng', options: ['8,31 J/(mol.K).', '6,02.10<sup>23</sup> J/(mol.K).', '1,38.10<sup>−23</sup> J/K.', '9,80 J/(mol.K).'], answer: 0 },
+      { id: 'p1_44', type: 'mcq', q: 'Một bơm chứa 180 cm<sup>3</sup> không khí ở nhiệt độ 27 °C và áp suất 1,0.10<sup>5</sup> Pa. Nén khí trong bơm xuống còn 30 cm<sup>3</sup> thì nhiệt độ của khí tăng lên 47 °C. Áp suất của khí trong bơm khi đó là', options: ['10,4.10<sup>5</sup> Pa.', '6,4.10<sup>5</sup> Pa.', '6,0.10<sup>5</sup> Pa.', '5,6.10<sup>5</sup> Pa.'], answer: 1 },
+      { id: 'p1_45', type: 'mcq', q: 'Một khí cầu thám không chứa 2,0 m<sup>3</sup> khí ở mặt đất, nơi có áp suất 1,0.10<sup>5</sup> Pa và nhiệt độ 27 °C. Khi khí cầu bay lên độ cao có áp suất 0,40.10<sup>5</sup> Pa và nhiệt độ −33 °C, thể tích của lượng khí trong khí cầu là', options: ['6,3 m<sup>3</sup>.', '5,0 m<sup>3</sup>.', '4,0 m<sup>3</sup>.', '1,6 m<sup>3</sup>.'], answer: 2 },
+      { id: 'p1_46', type: 'mcq', media: MEDIA.p1_q46, q: 'Hình bên là đồ thị (V-p) biểu diễn quá trình biến đổi một lượng khí lí tưởng xác định từ trạng thái 1 sang trạng thái 2. Nhiệt độ tuyệt đối của lượng khí ở trạng thái 2 so với trạng thái 1', options: ['tăng lên 6 lần.', 'giảm đi 1,5 lần.', 'không thay đổi.', 'tăng lên 1,5 lần.'], answer: 3 },
+      { id: 'p1_47', type: 'mcq', q: 'Một lượng khí lí tưởng có thể tích 8,0 lít, áp suất 2,0.10<sup>5</sup> Pa và nhiệt độ 27 °C. Nung nóng khí đến 177 °C, khi đó thể tích khí là 10 lít. Áp suất của khí lúc này là', options: ['1,1.10<sup>5</sup> Pa.', '1,6.10<sup>5</sup> Pa.', '2,4.10<sup>5</sup> Pa.', '10,5.10<sup>5</sup> Pa.'], answer: 2 },
+      { id: 'p1_48', type: 'mcq', q: 'Một lượng khí lí tưởng xác định ở trạng thái 1 có thể tích 5,0 lít, áp suất 1,5.10<sup>5</sup> Pa và nhiệt độ 27 °C. Nén khí đến trạng thái 2 có thể tích 2,5 lít và áp suất 4,2.10<sup>5</sup> Pa. Nhiệt độ của khí ở trạng thái 2 là', options: ['420 °C.', '147 °C.', '37,8 °C.', '−59 °C.'], answer: 1 },
+      { id: 'p1_49', type: 'mcq', q: 'Từ trường là', options: ['một dạng vật chất tồn tại xung quanh nam châm hoặc dòng điện.', 'một dạng vật chất chỉ tồn tại bên trong nam châm.', 'trường lực chỉ do các điện tích đứng yên gây ra.', 'khoảng không gian không chứa vật chất xung quanh nam châm.'], answer: 0 },
+      { id: 'p1_50', type: 'mcq', q: 'Biểu hiện cụ thể của từ trường là', options: ['sự xuất hiện của lực điện tác dụng lên các điện tích đứng yên.', 'sự xuất hiện của lực hấp dẫn tác dụng lên mọi vật đặt trong nó.', 'sự xuất hiện của lực từ tác dụng lên nam châm hoặc dòng điện đặt trong nó.', 'sự nóng lên của các vật đặt trong nó.'], answer: 2 },
+
+      // ==================== PHẦN II: 8 CÂU ĐÚNG/SAI ====================
+      {
+        id: 'p2_1', type: 'tf',
+        q: 'Một lượng khí xác định chứa trong xilanh có pít-tông, được truyền nhiệt và thực hiện công đẩy pít-tông. Có các nhận định sau về nội năng và định luật I nhiệt động lực học.',
+        items: [
+          { text: 'Nội năng của vật là tổng động năng và thế năng của các phân tử cấu tạo nên vật.', answer: true },
+          { text: 'Nội năng của một khối khí xác định chỉ phụ thuộc vào thể tích của khối khí.', answer: false },
+          { text: 'Chỉ có một cách làm thay đổi nội năng của vật là thực hiện công.', answer: false },
+          { text: 'Khí nhận nhiệt lượng 100 J và thực hiện công 30 J thì nội năng của khí tăng thêm 70 J.', answer: true }
+        ]
+      },
+      {
+        id: 'p2_2', type: 'tf', media: MEDIA.p2_q2,
+        q: 'Theo mô hình động học phân tử chất khí, người ta rút ra các nhận định sau về một lượng khí đựng trong bình kín ở nhiệt độ phòng (hình bên).',
+        items: [
+          { text: 'Các phân tử khí có kích thước rất nhỏ so với khoảng cách giữa chúng.', answer: true },
+          { text: 'Lực liên kết giữa các phân tử khí rất mạnh nên chất khí có hình dạng riêng.', answer: false },
+          { text: 'Khi nhiệt độ của khí tăng thì các phân tử khí chuyển động hỗn loạn nhanh hơn.', answer: true },
+          { text: 'Áp suất của khí tác dụng lên thành bình là do trọng lượng của các phân tử khí gây ra.', answer: false }
+        ]
+      },
+      {
+        id: 'p2_3', type: 'tf', media: MEDIA.p2_q3,
+        q: 'Người ta khảo sát mối liên hệ giữa áp suất p và thể tích V của một lượng khí xác định trong xilanh kín ở nhiệt độ không đổi. Số liệu đo được ghi ở bảng sau:',
+        items: [
+          { text: 'Khi thể tích khí giảm từ 6,0 cm<sup>3</sup> xuống 3,0 cm<sup>3</sup> thì áp suất của khí tăng gấp đôi.', answer: true },
+          { text: 'Tích của áp suất p và thể tích V ở lần đo thứ 1 nhỏ hơn ở lần đo thứ 4.', answer: false },
+          { text: 'Nếu vẽ đồ thị p theo 1/V thì các điểm đo nằm trên một đường thẳng đi qua gốc tọa độ.', answer: true },
+          { text: 'Số liệu cho thấy áp suất của khí tỉ lệ thuận với thể tích của khí.', answer: false }
+        ]
+      },
+      {
+        id: 'p2_4', type: 'tf', media: MEDIA.p2_q4,
+        q: 'Một nhóm thực hiện khảo sát mối liên hệ giữa áp suất p và thể tích V của một lượng khí xác định chứa trong xilanh kín có pít-tông và áp kế, ở nhiệt độ không đổi. Kết quả bốn lần đo được biểu diễn bằng bốn điểm A, B, C, D trên đồ thị V–p ở hình bên, trong đó các điểm A, B, C, D lần lượt ứng với lần đo thứ 1, 2, 3, 4.',
+        items: [
+          { text: 'Các điểm A, B, C, D nằm trên một nhánh của đường hypebol.', answer: true },
+          { text: 'Tích của áp suất p và thể tích V ở lần đo thứ 4 lớn hơn gấp đôi ở lần đo thứ 1.', answer: false },
+          { text: 'Kết quả thí nghiệm cho thấy áp suất của khí tỉ lệ thuận với thể tích của khí.', answer: false },
+          { text: 'Khi thay đổi thể tích khí, cần dịch chuyển pít-tông thật chậm để nhiệt độ của khí không đổi.', answer: true }
+        ]
+      },
+      {
+        id: 'p2_5', type: 'tf',
+        q: 'Một lượng khí lí tưởng xác định chứa trong xilanh có pít-tông nhẹ, trượt không ma sát. Khí được làm lạnh sao cho áp suất luôn không đổi, từ nhiệt độ 127 °C (khi đó thể tích khí là 6,0 lít) xuống nhiệt độ 27 °C.',
+        items: [
+          { text: 'Trong quá trình này, thể tích của khí tỉ lệ nghịch với nhiệt độ tuyệt đối của khí.', answer: false },
+          { text: 'Trong quá trình này, khi nhiệt độ của khí giảm thì thể tích của khí giảm.', answer: true },
+          { text: 'Thể tích của khí ở nhiệt độ 27 °C là 4,5 lít.', answer: true },
+          { text: 'Thể tích của khí ở nhiệt độ 57 °C là 1,3 lít.', answer: false }
+        ]
+      },
+      {
+        id: 'p2_6', type: 'tf',
+        q: 'Một lượng khí lí tưởng xác định chứa trong xilanh có pít-tông nhẹ, trượt không ma sát. Ban đầu khí có thể tích 3,0 lít ở nhiệt độ 27 °C. Nung nóng khí từ từ sao cho áp suất của khí luôn không đổi.',
+        items: [
+          { text: 'Trong quá trình này, tỉ số giữa thể tích và nhiệt độ Celsius của khí luôn không đổi.', answer: false },
+          { text: 'Nếu biểu diễn V theo T (nhiệt độ tuyệt đối) trong hệ tọa độ (T, V) thì đồ thị là đường thẳng có đường kéo dài đi qua gốc tọa độ.', answer: true },
+          { text: 'Khi nhiệt độ của khí tăng đến 177 °C thì thể tích của khí là 4,5 lít.', answer: true },
+          { text: 'Để thể tích của khí tăng gấp đôi thì phải nung nóng khí đến nhiệt độ 54 °C.', answer: false }
+        ]
+      },
+      {
+        id: 'p2_7', type: 'tf',
+        q: 'Cho một thanh nam châm thẳng và một dây dẫn có dòng điện không đổi chạy qua và các điện tích đứng yên. Có các nhận định sau:',
+        items: [
+          { text: 'Xung quanh nam châm và xung quanh dây dẫn có dòng điện đều có từ trường.', answer: true },
+          { text: 'Từ trường tác dụng lực từ lên một kim nam châm đặt trong nó.', answer: true },
+          { text: 'Từ trường chỉ tác dụng lực từ lên các vật làm bằng sắt.', answer: false },
+          { text: 'Từ trường là một dạng vật chất chỉ tồn tại xung quanh các điện tích đứng yên.', answer: false }
+        ]
+      },
+      {
+        id: 'p2_8', type: 'tf', media: MEDIA.p2_q8,
+        q: 'Trong thí nghiệm của Oersted, đặt một kim nam châm nằm cân bằng, có thể quay tự do quanh trục thẳng đứng, dưới một dây dẫn thẳng nằm song song với kim. Khi cho dòng điện chạy qua dây dẫn, kim nam châm bị lệch khỏi vị trí cân bằng ban đầu (hình bên).',
+        items: [
+          { text: 'Kim nam châm bị lệch chứng tỏ xung quanh dây dẫn có dòng điện tồn tại từ trường.', answer: true },
+          { text: 'Từ trường là một dạng vật chất tồn tại xung quanh nam châm hoặc dòng điện.', answer: true },
+          { text: 'Lực làm lệch kim nam châm trong thí nghiệm này là lực điện.', answer: false },
+          { text: 'Nếu đặt gần dây dẫn đó một dây dẫn thứ hai có dòng điện chạy qua thì dây dẫn thứ hai này không chịu tác dụng của lực từ.', answer: false }
+        ]
+      },
+
+      // ==================== PHẦN III: 6 CÂU TRẢ LỜI NGẮN ====================
+      {
+        id: 'p3_1', type: 'short',
+        q: 'Người ta nén khí trong một xilanh bằng lực không đổi 130 N tác dụng lên pít-tông, làm pít-tông dịch chuyển đều một đoạn 17 cm. Đồng thời khí truyền ra môi trường nhiệt lượng 8,5 J. Bỏ qua ma sát và áp suất khí quyển. Độ biến thiên nội năng của khí là bao nhiêu jun (J) (làm tròn kết quả đến chữ số hàng phần mười)?',
+        answer: ['13,6', '13.6'],
+        displayAnswer: '13,6'
+      },
+      {
+        id: 'p3_2', type: 'short', media: MEDIA.p3_q2,
+        q: 'Người ta cung cấp cho khí trong một xilanh nằm ngang nhiệt lượng 60 J. Khí nở ra, đẩy pít-tông dịch chuyển đều một đoạn 22 cm trong xilanh. Lực ma sát giữa pít-tông và xilanh có độ lớn 85 N. Bỏ qua áp suất khí quyển bên ngoài. Độ biến thiên nội năng của khí là bao nhiêu jun (J) (làm tròn kết quả đến chữ số hàng phần mười)?',
+        answer: ['41,3', '41.3'],
+        displayAnswer: '41,3'
+      },
+      {
+        id: 'p3_3', type: 'short',
+        q: 'Trong xy lanh của một động cơ đốt trong có 0,8 lít hỗn hợp khí ở áp suất 1 atm và nhiệt độ 50 °C. Pít-tông nén xuống làm thể tích của hỗn hợp khí giảm chỉ còn 0,08 lít và áp suất tăng lên đến 16 atm. Giả thiết hỗn hợp khí tuân theo phương trình trạng thái của khí lí tưởng. Ở cuối trạng thái nén trên, nhiệt độ của hỗn hợp khí là bao nhiêu °C (làm tròn kết quả đến chữ số hàng đơn vị)?',
+        answer: ['244'],
+        displayAnswer: '244'
+      },
+      {
+        id: 'p3_4', type: 'short', media: MEDIA.p3_q4,
+        q: 'Một nhóm thực hiện thí nghiệm khảo sát mối liên hệ giữa áp suất p và thể tích V của một khối lượng không khí xác định trong xilanh khi giữ nhiệt độ không đổi ở 27 °C. Số liệu đo được ở 4 lần thí nghiệm ghi trong bảng sau. Trong giới hạn sai số thí nghiệm, tích p·V của khối khí ở các lần đo đều bằng y·10<sup>2</sup> kPa·cm<sup>3</sup>. Tìm y (làm tròn kết quả đến chữ số hàng đơn vị).',
+        answer: ['45'],
+        displayAnswer: '45'
+      },
+      {
+        id: 'p3_5', type: 'short',
+        q: 'Một lượng khí lí tưởng xác định ở trạng thái 1 có áp suất 1,6.10<sup>5</sup> Pa, thể tích 3,5 lít và nhiệt độ 17 °C. Khí biến đổi sang trạng thái 2 có áp suất 2,0.10<sup>5</sup> Pa và thể tích 3,0 lít. Nhiệt độ của khí ở trạng thái 2 là x °C. Tìm x (làm tròn kết quả đến chữ số hàng phần mười).',
+        answer: ['37,7', '37.7'],
+        displayAnswer: '37,7'
+      },
+      {
+        id: 'p3_6', type: 'short',
+        q: 'Áp suất khí trong lốp xe ô tô là 2,40.10<sup>5</sup> Pa khi xe đang đỗ, nhiệt độ khí trong lốp là 25 °C. Sau khi xe chạy một quãng đường dài, nhiệt độ khí trong lốp tăng lên 52 °C và thể tích lốp tăng thêm 3,0%. Coi khí trong lốp là khí lí tưởng. Áp suất khí trong lốp lúc này là x.10<sup>5</sup> Pa. Tìm x (làm tròn kết quả đến chữ số hàng phần trăm).',
+        answer: ['2,54', '2.54'],
+        displayAnswer: '2,54'
+      }
+    ];
+
+    // =====================================================
+    // TRẠNG THÁI ỨNG DỤNG
+    // =====================================================
+    let currentPart = 'all';
+    let showGreenAnswers = false;
+    let isSubmitted = false;
+    let workingData = [];
+    let userAnswers = {};
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareData(shouldShuffle = false) {
+      let cloned = RAW_DATA.map(q => {
+        if (q.type === 'mcq') {
+          const optsWithFlag = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+          const finalOpts = shouldShuffle ? shuffleArray(optsWithFlag) : optsWithFlag;
+          return { ...q, shuffledOptions: finalOpts };
+        }
+        return { ...q };
+      });
+      if (shouldShuffle) {
+        const p1 = shuffleArray(cloned.filter(q => q.type === 'mcq'));
+        const p2 = shuffleArray(cloned.filter(q => q.type === 'tf'));
+        const p3 = shuffleArray(cloned.filter(q => q.type === 'short'));
+        cloned = [...p1, ...p2, ...p3];
+      }
+      workingData = cloned;
+    }
+
+    function getFilteredQuestions() {
+      if (currentPart === 'all') return workingData;
+      return workingData.filter(q => q.type === currentPart);
+    }
+
+    function renderPartFilters() {
+      const container = document.getElementById('partFilters');
+      container.innerHTML = PARTS.map(p => {
+        const active = currentPart === p.id;
+        return `
+          <button onclick="selectPart('${p.id}')"
+            class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? 'bg-blue-700 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }">
+            ${p.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPart(partId) {
+      currentPart = partId;
+      renderPartFilters();
+      renderQuiz();
+      updateProgress();
+    }
+
+    function toggleShowAnswers() {
+      showGreenAnswers = !showGreenAnswers;
+      const text = document.getElementById('toggleGreenText');
+      const btn = document.getElementById('btnToggleGreen');
+      if (showGreenAnswers) {
+        text.textContent = 'Ẩn đáp án';
+        btn.classList.remove('bg-white', 'text-emerald-700', 'border-emerald-200');
+        btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+      } else {
+        text.textContent = 'Hiện đáp án đúng (Xanh)';
+        btn.classList.add('bg-white', 'text-emerald-700', 'border-emerald-200');
+        btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+      }
+      renderQuiz();
+    }
+
+    function shuffleAndRestart() {
+      userAnswers = {};
+      isSubmitted = false;
+      document.getElementById('scoreBadge').classList.add('hidden');
+      prepareData(true);
+      renderQuiz();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      isSubmitted = false;
+      showGreenAnswers = false;
+      document.getElementById('toggleGreenText').textContent = 'Hiện đáp án đúng (Xanh)';
+      const btn = document.getElementById('btnToggleGreen');
+      btn.classList.add('bg-white', 'text-emerald-700', 'border-emerald-200');
+      btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+      document.getElementById('scoreBadge').classList.add('hidden');
+      renderQuiz();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function pickMcq(qid, optIdx) {
+      userAnswers[qid] = optIdx;
+      renderQuiz();
+      updateProgress();
+    }
+
+    function pickTf(qid, itemIdx, val) {
+      if (!userAnswers[qid]) userAnswers[qid] = {};
+      userAnswers[qid][itemIdx] = val;
+      renderQuiz();
+      updateProgress();
+    }
+
+    function inputShort(qid, val) {
+      userAnswers[qid] = val.trim();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const qs = getFilteredQuestions();
+      let total = 0, done = 0;
+      qs.forEach(q => {
+        if (q.type === 'mcq') {
+          total++;
+          if (userAnswers[q.id] !== undefined) done++;
+        } else if (q.type === 'tf') {
+          total += q.items.length;
+          done += Object.keys(userAnswers[q.id] || {}).length;
+        } else if (q.type === 'short') {
+          total++;
+          if (userAnswers[q.id] && userAnswers[q.id].length > 0) done++;
+        }
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressCount').textContent = `${done}/${total}`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function submitQuiz() {
+      isSubmitted = true;
+      showGreenAnswers = true;
+      document.getElementById('toggleGreenText').textContent = 'Ẩn đáp án';
+      const btn = document.getElementById('btnToggleGreen');
+      btn.classList.remove('bg-white', 'text-emerald-700', 'border-emerald-200');
+      btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+
+      const qs = getFilteredQuestions();
+      let p1Ok = 0, p1Tot = 0, p2Ok = 0, p2Tot = 0, p3Ok = 0, p3Tot = 0;
+
+      qs.forEach(q => {
+        if (q.type === 'mcq') {
+          p1Tot++;
+          const picked = userAnswers[q.id];
+          if (picked !== undefined && q.shuffledOptions[picked].isCorrect) p1Ok++;
+        } else if (q.type === 'tf') {
+          const ans = userAnswers[q.id] || {};
+          q.items.forEach((it, idx) => {
+            p2Tot++;
+            if (ans[idx] === it.answer) p2Ok++;
+          });
+        } else if (q.type === 'short') {
+          p3Tot++;
+          const val = (userAnswers[q.id] || '').trim().replace(/\s+/g, '').toLowerCase();
+          if (q.answer.some(a => a.toLowerCase() === val)) p3Ok++;
+        }
+      });
+
+      const totalItems = p1Tot + p2Tot + p3Tot;
+      const totalCorrect = p1Ok + p2Ok + p3Ok;
+      const score10 = totalItems > 0 ? ((totalCorrect / totalItems) * 10).toFixed(2) : '0.00';
+
+      document.getElementById('modalPart1').textContent = `${p1Ok}/${p1Tot}`;
+      document.getElementById('modalPart2').textContent = `${p2Ok}/${p2Tot}`;
+      document.getElementById('modalPart3').textContent = `${p3Ok}/${p3Tot}`;
+      document.getElementById('modalTotalScore').textContent = score10;
+      document.getElementById('scoreText').textContent = `${score10}/10`;
+      document.getElementById('scoreBadge').classList.remove('hidden');
+
+      renderQuiz();
+      const modal = document.getElementById('resultModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('resultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const qs = getFilteredQuestions();
+      const mcqs = qs.filter(q => q.type === 'mcq');
+      const tfs = qs.filter(q => q.type === 'tf');
+      const shorts = qs.filter(q => q.type === 'short');
+
+      let html = '';
+
+      // ---------------- PHẦN I ----------------
+      if (mcqs.length > 0) {
+        html += `
+          <section class="space-y-4">
+            <div class="flex items-center gap-2.5 bg-blue-50 border border-blue-200 rounded-2xl px-4 py-3">
+              <span class="bg-blue-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg">PHẦN I</span>
+              <h2 class="text-base sm:text-lg font-bold text-blue-950">Câu trắc nghiệm nhiều phương án lựa chọn (${mcqs.length} câu)</h2>
+            </div>
+        `;
+        const labels = ['A', 'B', 'C', 'D'];
+        mcqs.forEach((q, idx) => {
+          const picked = userAnswers[q.id];
+          const shouldReveal = showGreenAnswers || isSubmitted || picked !== undefined;
+          html += `
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+              <p class="font-semibold text-slate-900 leading-relaxed text-sm sm:text-base mb-2">
+                <span class="text-blue-700 font-extrabold">Câu ${idx + 1}.</span> ${q.q}
+              </p>
+              ${q.media || ''}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                ${q.shuffledOptions.map((opt, oIdx) => {
+                  const isSelected = picked === oIdx;
+                  const isCorrect = opt.isCorrect;
+                  let cls = 'border-slate-200 bg-slate-50 hover:bg-blue-50/60 hover:border-blue-300 text-slate-800';
+                  let labelCls = 'bg-white text-slate-700 border-slate-300';
+
+                  if (shouldReveal && isCorrect) {
+                    cls = 'option-correct';
+                    labelCls = 'bg-emerald-600 text-white border-emerald-600';
+                  } else if (isSelected && !isCorrect && (isSubmitted || showGreenAnswers || picked !== undefined)) {
+                    cls = 'option-selected-wrong';
+                    labelCls = 'bg-red-600 text-white border-red-600';
+                  } else if (isSelected) {
+                    cls = 'option-selected-normal';
+                    labelCls = 'bg-blue-600 text-white border-blue-600';
+                  }
+
+                  return `
+                    <button onclick="pickMcq('${q.id}', ${oIdx})"
+                      class="w-full text-left p-3 rounded-xl border-2 transition-all flex items-start gap-2.5 active:scale-[0.99] ${cls}">
+                      <span class="w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 ${labelCls}">
+                        ${labels[oIdx]}
+                      </span>
+                      <span class="text-sm sm:text-[15px] leading-snug ${shouldReveal && isCorrect ? 'correct-green' : ''}">
+                        ${opt.text}
+                      </span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+        html += `</section>`;
+      }
+
+      // ---------------- PHẦN II ----------------
+      if (tfs.length > 0) {
+        html += `
+          <section class="space-y-4">
+            <div class="flex items-center gap-2.5 bg-purple-50 border border-purple-200 rounded-2xl px-4 py-3">
+              <span class="bg-purple-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg">PHẦN II</span>
+              <h2 class="text-base sm:text-lg font-bold text-purple-950">Câu trắc nghiệm Đúng / Sai (${tfs.length} câu)</h2>
+            </div>
+        `;
+        const itemLabels = ['a', 'b', 'c', 'd'];
+        tfs.forEach((q, idx) => {
+          const ansObj = userAnswers[q.id] || {};
+          html += `
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+              <p class="font-semibold text-slate-900 leading-relaxed text-sm sm:text-base">
+                <span class="text-purple-700 font-extrabold">Câu ${idx + 1}.</span> ${q.q}
+              </p>
+              ${q.media || ''}
+              <div class="space-y-2">
+                ${q.items.map((it, iIdx) => {
+                  const picked = ansObj[iIdx];
+                  const reveal = showGreenAnswers || isSubmitted || picked !== undefined;
+                  const trueBtnActive = picked === true;
+                  const falseBtnActive = picked === false;
+                  const correctIsTrue = it.answer === true;
+                  const isWrong = picked !== undefined && picked !== correctIsTrue;
+
+                  return `
+                    <div class="rounded-xl border p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+                      reveal ? (isWrong ? 'bg-red-50/70 border-red-300' : 'bg-emerald-50/70 border-emerald-300') : 'bg-white border-slate-200'
+                    }">
+                      <div class="text-sm sm:text-[15px] leading-snug text-slate-800">
+                        <strong class="text-slate-900">${itemLabels[iIdx]})</strong> ${it.text}
+                        ${reveal ? `
+                          <span class="ml-2 inline-block text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-400">
+                            Đáp án: ${correctIsTrue ? 'ĐÚNG' : 'SAI'}
+                          </span>
+                        ` : ''}
+                      </div>
+                      <div class="flex items-center gap-2 flex-shrink-0">
+                        <button onclick="pickTf('${q.id}', ${iIdx}, true)"
+                          class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                            reveal && correctIsTrue
+                              ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                              : (trueBtnActive && !correctIsTrue)
+                                ? 'bg-red-600 text-white border-red-600 shadow-sm'
+                                : trueBtnActive
+                                  ? 'bg-blue-600 text-white border-blue-600'
+                                  : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                          }">
+                          Đúng
+                        </button>
+                        <button onclick="pickTf('${q.id}', ${iIdx}, false)"
+                          class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                            reveal && !correctIsTrue
+                              ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                              : (falseBtnActive && correctIsTrue)
+                                ? 'bg-red-600 text-white border-red-600 shadow-sm'
+                                : falseBtnActive
+                                  ? 'bg-blue-600 text-white border-blue-600'
+                                  : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                          }">
+                          Sai
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+        html += `</section>`;
+      }
+
+      // ---------------- PHẦN III ----------------
+      if (shorts.length > 0) {
+        html += `
+          <section class="space-y-4">
+            <div class="flex items-center gap-2.5 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3">
+              <span class="bg-emerald-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg">PHẦN III</span>
+              <h2 class="text-base sm:text-lg font-bold text-emerald-950">Câu trắc nghiệm trả lời ngắn (${shorts.length} câu)</h2>
+            </div>
+        `;
+        shorts.forEach((q, idx) => {
+          const val = userAnswers[q.id] || '';
+          const valNorm = val.trim().replace(/\s+/g, '').toLowerCase();
+          const isCorrect = q.answer.some(a => a.toLowerCase() === valNorm);
+          const reveal = showGreenAnswers || isSubmitted;
+          html += `
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+              <p class="font-semibold text-slate-900 leading-relaxed text-sm sm:text-base">
+                <span class="text-emerald-700 font-extrabold">Câu ${idx + 1}.</span> ${q.q}
+              </p>
+              ${q.media || ''}
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                <input type="text" value="${val.replace(/"/g, '&quot;')}"
+                  oninput="inputShort('${q.id}', this.value)"
+                  placeholder="Nhập đáp án (dấu phẩy hoặc chấm đều được)..."
+                  class="w-full sm:w-80 px-4 py-2.5 rounded-xl border-2 focus:outline-none text-sm font-semibold ${
+                    isSubmitted
+                      ? (isCorrect ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-red-600 bg-red-50 text-red-900')
+                      : 'border-slate-300 focus:border-blue-500 bg-slate-50 text-slate-900'
+                  }" />
+                ${reveal ? `
+                  <div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-100 border border-emerald-600 text-emerald-900 text-sm font-extrabold">
+                    <span>✓ Đáp án đúng:</span> ${q.displayAnswer}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        });
+        html += `</section>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      prepareData(false);
+      renderPartFilters();
+      renderQuiz();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
